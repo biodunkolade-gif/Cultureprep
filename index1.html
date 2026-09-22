@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CulturePrep — Know the room before you walk in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161311;
+    --paper:#EFEAE1;
+    --paper-2:#E4DCCF;
+    --rust:#B5502B;
+    --moss:#41562F;
+    --line:#c9c0ae;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Space Grotesk',sans-serif;
+    line-height:1.5;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 2rem;}
+  a{color:inherit;}
+
+  /* NAV */
+  nav{display:flex;justify-content:space-between;align-items:center;padding:1.75rem 0;}
+  .mark{font-family:'Fraunces',serif;font-weight:600;font-size:1.4rem;}
+  .navlink{font-size:0.95rem;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;}
+
+  /* HERO */
+  .hero{padding:4rem 0 5rem;border-bottom:1px solid var(--line);}
+  .hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:end;}
+  .kicker{font-size:0.95rem;color:var(--rust);margin-bottom:1.25rem;}
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:400;
+    font-size:clamp(2.6rem,5.5vw,4.2rem);
+    line-height:1.04;
+    letter-spacing:-0.01em;
+  }
+  h1 em{font-style:italic;color:var(--rust);font-weight:500;}
+  .hero-sub{font-size:1.15rem;max-width:34ch;margin-top:1.5rem;color:#3a352f;}
+  .hero-side{border-left:1px solid var(--ink);padding-left:1.5rem;}
+  .hero-side p{font-size:0.95rem;color:#4a453d;margin-bottom:1rem;}
+  .btnrow{display:flex;gap:0.9rem;margin-top:1.75rem;flex-wrap:wrap;}
+  .btn{
+    padding:0.85rem 1.6rem;font-size:0.95rem;font-weight:500;
+    border-radius:2px;cursor:pointer;text-decoration:none;display:inline-block;
+    transition:transform 0.15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-solid{background:var(--ink);color:var(--paper);border:1px solid var(--ink);}
+  .btn-outline{background:transparent;color:var(--ink);border:1px solid var(--ink);}
+
+  /* STRIP */
+  .strip{display:flex;justify-content:space-between;padding:2.5rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:1.5rem;}
+  .strip div{flex:1;min-width:160px;}
+  .strip .num{font-family:'Fraunces',serif;font-size:2.6rem;color:var(--moss);}
+  .strip .lbl{font-size:0.85rem;color:#5a554d;margin-top:0.25rem;}
+
+  /* HOW */
+  .section{padding:5rem 0;border-bottom:1px solid var(--line);}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;gap:2rem;flex-wrap:wrap;}
+  h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(2rem,4vw,2.8rem);}
+  .section-note{font-size:0.95rem;color:#5a554d;max-width:32ch;}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);}
+  .step{padding:2rem 1.75rem;border-right:1px solid var(--line);}
+  .step:last-child{border-right:none;}
+  .step-tag{font-family:'Fraunces',serif;font-style:italic;color:var(--rust);font-size:1rem;margin-bottom:0.75rem;}
+  .step h3{font-size:1.2rem;font-weight:600;margin-bottom:0.6rem;}
+  .step p{font-size:0.92rem;color:#4a453d;}
+
+  /* SAMPLE */
+  .sample{background:var(--ink);color:var(--paper);padding:3rem;border-radius:2px;}
+  .sample-label{font-size:0.85rem;color:#c9bfae;margin-bottom:1rem;}
+  .sample-q{font-family:'Fraunces',serif;font-size:1.5rem;font-style:italic;margin-bottom:1.25rem;line-height:1.3;}
+  .sample-a{font-size:0.95rem;color:#d8d2c6;border-left:2px solid var(--rust);padding-left:1.25rem;}
+
+  /* PRICING */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);}
+  .price-card{padding:2.25rem 1.75rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .price-card.mid{background:var(--ink);color:var(--paper);}
+  .price-name{font-size:0.9rem;color:var(--rust);margin-bottom:0.75rem;}
+  .price-card.mid .price-name{color:#e0a789;}
+  .price-amt{font-family:'Fraunces',serif;font-size:2.6rem;margin-bottom:1rem;}
+  .price-list{list-style:none;font-size:0.88rem;color:#4a453d;}
+  .price-card.mid .price-list{color:#d8d2c6;}
+  .price-list li{padding:0.4rem 0;border-top:1px solid var(--line);}
+  .price-card.mid .price-list li{border-top:1px solid #3a352f;}
+
+  /* CTA */
+  .cta{padding:5rem 0;text-align:left;}
+  .cta-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center;}
+  .cta h2{margin-bottom:1rem;}
+  .form-row{display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.5rem;}
+  input[type=email]{
+    flex:1;min-width:220px;padding:0.9rem 1.1rem;border:1px solid var(--ink);
+    background:transparent;font-family:'Space Grotesk',sans-serif;font-size:0.95rem;border-radius:2px;
+  }
+  .msg{font-size:0.9rem;color:var(--moss);margin-top:0.75rem;display:none;}
+
+  footer{padding:2rem 0;font-size:0.85rem;color:#5a554d;display:flex;justify-content:space-between;}
+
+  @media(max-width:760px){
+    .hero-grid,.cta-grid{grid-template-columns:1fr;}
+    .hero-side{border-left:none;border-top:1px solid var(--ink);padding-left:0;padding-top:1.5rem;}
+    .steps,.price-grid{grid-template-columns:1fr;}
+    .step,.price-card{border-right:none;border-bottom:1px solid var(--line);}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <div class="mark">CulturePrep</div>
+    <a href="#signup" class="navlink">Join the waitlist</a>
+  </nav>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">Interview preparation, rebuilt</div>
+      <h1>Know the room <em>before</em> you walk in.</h1>
+      <p class="hero-sub">We read the reviews, the values pages, the LinkedIn posts — everything a company says about itself — and turn it into the exact prep you need for that interview.</p>
+      <div class="btnrow">
+        <a href="#signup" class="btn btn-solid">Join the waitlist</a>
+        <a href="#how" class="btn btn-outline">See how it works</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <p>Most prep is generic. Ours starts with the one thing that actually decides an offer: whether you sound like someone who already works there.</p>
+      <p>Built for candidates who'd rather over-prepare once than wing it every time.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="strip">
+    <div><div class="num">1,000s</div><div class="lbl">of data points read per company</div></div>
+    <div><div class="num">15+</div><div class="lbl">tailored questions per prep</div></div>
+    <div><div class="num">$39</div><div class="lbl">per company, no subscription required</div></div>
+  </div>
+</div>
+
+<section class="section" id="try">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Try it right now, free</h2>
+      <p class="section-note">Real AI, running live. Type a company and see the actual prep it generates.</p>
+    </div>
+    <form id="tryForm" onsubmit="runDemo(event)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+        <input type="text" id="demoCompany" placeholder="Company name (e.g. Google)" required
+          style="padding:0.85rem 1rem;border:1px solid var(--ink);border-radius:2px;font-family:'Space Grotesk',sans-serif;font-size:0.95rem;">
+        <input type="text" id="demoRole" placeholder="Job title (optional)"
+          style="padding:0.85rem 1rem;border:1px solid var(--ink);border-radius:2px;font-family:'Space Grotesk',sans-serif;font-size:0.95rem;">
+      </div>
+      <button type="submit" class="btn btn-solid" id="demoBtn">Generate my prep</button>
+    </form>
+    <div id="demoOutput" style="margin-top:2rem;display:none;">
+      <div class="sample" id="demoResult"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How a prep comes together</h2>
+      <p class="section-note">Three steps, about ten minutes, before you ever open a mock-interview app.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-tag">Read</div>
+        <h3>Tell us the company</h3>
+        <p>We pull recent reviews, careers-page language, and public posts from current employees — the texture of how they actually talk about the work.</p>
+      </div>
+      <div class="step">
+        <div class="step-tag">Translate</div>
+        <h3>We name what matters</h3>
+        <p>Five or six values come up again and again. We surface those, plus the questions companies tend to ask when they're testing for them.</p>
+      </div>
+      <div class="step">
+        <div class="step-tag">Rehearse</div>
+        <h3>You get a full prep kit</h3>
+        <p>Tailored questions, STAR-format answers built from your own background, a few lines to avoid, and questions worth asking back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What it actually reads like</h2>
+      <p class="section-note">A sample, generated for a product manager interviewing at a data-driven company.</p>
+    </div>
+    <div class="sample">
+      <div class="sample-label">SAMPLE QUESTION</div>
+      <div class="sample-q">"Tell me about a time you made a decision without complete data."</div>
+      <div class="sample-a">This company prizes speed over certainty — say so, briefly, then walk through the decision, what you knew, what you didn't, and what you'd check first next time.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Simple pricing</h2>
+      <p class="section-note">Pay for what you need. Nothing expires.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-name">One company</div>
+        <div class="price-amt">$39</div>
+        <ul class="price-list">
+          <li>Full culture read</li>
+          <li>15+ tailored questions</li>
+          <li>STAR-format answers</li>
+        </ul>
+      </div>
+      <div class="price-card mid">
+        <div class="price-name">Three companies</div>
+        <div class="price-amt">$99</div>
+        <ul class="price-list">
+          <li>Save $18</li>
+          <li>Everything above, ×3</li>
+          <li>Never expires</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-name">Active search</div>
+        <div class="price-amt">$99<span style="font-size:1rem;">/mo</span></div>
+        <ul class="price-list">
+          <li>Unlimited companies</li>
+          <li>Priority delivery</li>
+          <li>Cancel anytime</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="signup">
+  <div class="wrap cta-grid">
+    <div>
+      <h2>Get early access</h2>
+      <p class="section-note" style="margin-bottom:1rem;">We're opening slowly. Join the list and we'll email you when it's your turn — with a discount for being early.</p>
+      <form class="form-row" onsubmit="handleSubmit(event)">
+        <input type="email" placeholder="you@email.com" required>
+        <button type="submit" class="btn btn-solid">Join waitlist</button>
+      </form>
+      <p class="msg" id="msg">You're on the list — check your inbox soon.</p>
+    </div>
+    <div class="hero-side">
+      <p>No spam, no drip campaign. Just one email when your access opens.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>CulturePrep, 2026</span>
+    <span>Built for candidates, not recruiters.</span>
+  </footer>
+</div>
+
+<script>
+function handleSubmit(e){
+  e.preventDefault();
+  document.getElementById('msg').style.display='block';
+  e.target.reset();
+}
+
+// This is the live connection to your Replit backend
+const BACKEND_URL = "https://cultureprep--biodunkolade.replit.app/api/analyze";
+
+async function runDemo(e){
+  e.preventDefault();
+  const company = document.getElementById('demoCompany').value;
+  const role = document.getElementById('demoRole').value;
+  const btn = document.getElementById('demoBtn');
+  const output = document.getElementById('demoOutput');
+  const result = document.getElementById('demoResult');
+
+  btn.textContent = "Thinking... (10-15 sec)";
+  btn.disabled = true;
+  output.style.display = 'none';
+
+  try {
+    const res = await fetch(BACKEND_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ company_name: company, job_title: role })
+    });
+    const data = await res.json();
+
+    if (!data.success) {
+      throw new Error(data.error || "Something went wrong");
+    }
+
+    const r = data.result;
+    let html = `<div class="sample-label">RESULTS FOR ${company.toUpperCase()}</div>`;
+    html += `<div class="sample-q" style="font-size:1.1rem;">Core values: ${r.core_values.join(', ')}</div>`;
+    r.questions.slice(0, 3).forEach(q => {
+      html += `<div style="margin-top:1.25rem;">
+        <div class="sample-q" style="font-size:1.05rem;">"${q.question}"</div>
+        <div class="sample-a">${q.sample_answer}</div>
+      </div>`;
+    });
+    html += `<p style="margin-top:1.5rem;color:#c9bfae;font-size:0.9rem;">Showing 3 of ${r.questions.length} questions. Get the full prep for $39.</p>`;
+
+    result.innerHTML = html;
+    output.style.display = 'block';
+  } catch (err) {
+    result.innerHTML = `<div class="sample-label">ERROR</div><div class="sample-a">${err.message}. Try again in a moment.</div>`;
+    output.style.display = 'block';
+  } finally {
+    btn.textContent = "Generate my prep";
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
